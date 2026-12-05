@@ -1,46 +1,46 @@
-# TVTR Galaxy Visualizer (`Twtr-V0.2`)
+# TVTR 2D Neon Mind-Map (`Twtr-V0.2`)
 
-Interaktivna 2D canvas mind-map aplikacija za pregled linkova i izvora kroz četiri galaksije: **Tech**, **Srbija**, **Zavere** i **Random**.
+Lagana lokalna **2D `<canvas>`** aplikacija za interaktivno istraživanje bukmarka, tema, događaja i web izvora kroz četiri galaksije i četiri kolor-teme: **Tech**, **Zavere**, **Srbija** i **Random**.
 
 ---
 
 ## Screenshotovi
 
-### 1. Pokretači i ikone galaksija
-![TVTR prečice i ikone](URL_SLIKE_1)
+### 1. Galaksija Srbija — tematski fokus i bočni inspektor
+![TVTR Srbija tema — fokus na centralni hub i inspektor](images/screen-1-srbija.jpg)
 
-Četiri prečice (`TVTR Tech`, `TVTR Srbija`, `TVTR Zavere`, `TVTR Random`) sa prilagođenim `.ico` ikonama i `.bat` pokretačima za brzi start željene galaksije.
+Tamno-teget tema sa plavim i pulsirajućim crvenim akcentima (`Izbori & Politika` centralni oktagon hub, povezane objave u bočnom inspektoru i HUD kontrole za pretragu i filtere veza).
 
-### 2. 2D Galaktička mapa i filter panel
-![TVTR 2D mapa i panel](URL_SLIKE_2)
+### 2. Galaksija Zavere & Nauka — radijalni klaster i tematske niti
+![TVTR Zavere tema — radijalni klaster i lista izvora](images/screen-2-zavere.jpg)
 
-Aktivni prikaz galaksije sa čvorovima različitih oblika, tematskim hubovima, domenima, vezama i levim panelom za pretragu, filtere i statistiku.
+Tamno-ljubičasta tema sa ljubičastim i pulsirajućim *teal* akcentima, gde se oko centralnog huba granaju zakrivljene tematske niti, povezani izvori i detaljni pregled u inspektoru.
 
-### 3. Detaljan prikaz čvora i mreže (opciono)
-![TVTR detaljan prikaz](URL_SLIKE_3)
+### 3. Tech Neon tema — duboki zoom i pulsirajući oktagon hub
+![TVTR Tech tema — duboki zoom i pulsirajući oktagon hub](images/screen-3-cluster.jpg)
 
-Dublji zum nad mrežom sa jasnijim tekstom labela, svetlosnim pulsiranjem i pregledu odabranog izvora.
+Fluorescentno tirkizna i pulsirajuća *lime-green* paleta pri dubokom zumu sa dvostrukim okvirom oktagona, obodnim mikro-tačkama, radijalnim prelivom i čitljivim 2D labelama.
 
 ---
 
 ## Prečice i pokretanje
 
-| Galaksija | `.bat` skripta | Tema / akcenti | Režim / URL |
+| Galaksija | `.bat` pokretač | Kolor-tema / akcenti | URL režim |
 | :--- | :--- | :--- | :--- |
-| **Tech** | `tvtr tech.bat` | Tehnološki / neon akcenti | `?galaxy=tech&theme=tech` |
-| **Srbija** | `tvtr srbija.bat` | Lokalni / tematski akcenti | `?galaxy=srbija&theme=srbija` |
-| **Zavere** | `tvtr zavere.bat` | Tamna / kontrastni akcenti | `?galaxy=zavere&theme=zavere` |
-| **Random** | `tvtr random.bat` | Teget / plava / neon narandžasta | `?galaxy=random&theme=random` |
+| **Tech** | `tvtr tech.bat` | Fluorescentno tirkizna + pulsirajuća *lime-green* | `?galaxy=tech&theme=tech` |
+| **Zavere** | `tvtr zavere.bat` | Tamno-ljubičasta + pulsirajuća *teal* | `?galaxy=zavere&theme=zavere` |
+| **Srbija** | `tvtr srbija.bat` | Tamno-teget + plava + bela + pulsirajuća crvena | `?galaxy=srbija&theme=srbija` |
+| **Random** | `tvtr random.bat` | Teget + plava + pulsirajuća neon narandžasta | `?galaxy=random&theme=random` |
 
-- **Lokalni server:** Pokreće se preko `pokreni_3d_mapu.ps1` ili direktno odgovarajućim `.bat` fajlom na `http://localhost:8080`.
-- **Desktop prečice:** Mogu se kreirati ili povezati sa `.ico` ikonama iz `visualizer/icons/` pomoću `scripts/create_desktop_shortcuts.ps1`.
+- **Lokalni server (`http://localhost:8080`):** Pokreće se pomoću `.\pokreni_3d_mapu.ps1` (koristi ugrađeni anonimizovani demo dataset ako je `raw/` prazan; dodaj `-Rebuild` za ponovno generisanje nad sopstvenim podacima) ili direktno preko bilo kog `.bat` pokretača.
+- **Desktop prečice sa `.ico` ikonicama:** Pokreni `.\scripts\create_desktop_shortcuts.ps1` u PowerShell-u da jednim klikom napraviš sve 4 prečice na Desktop-u (`TVTR Tech`, `TVTR Srbija`, `TVTR Zavere`, `TVTR Random`) povezane sa ikonicama iz `visualizer/icons/`.
 
 ---
 
 ## Kontrole i navigacija
 
-- **Duboki zoom:** Točkić miša ili `+` / `-` dugmad (`0.15x` do `18x`) sa dinamičkim detaljima i čitljivim labelama pri većem približavanju.
-- **Pan-First navigacija:** Prevlačenje levog dugmeta miša bilo gde po platnu (uključujući i preko čvorova) pomera celu mapu.
-- **2s hover klik:** Zadrži kursor iznad čvora `2` sekunde da se napuni indikator pre levog klika za fokus i inspekciju izvora.
-- **Desni klik na čvor:** Otvara kontekstni meni za prebacivanje čvora u drugu galaksiju (`1. Srbija`, `2. Zavere`, `3. Tech`, `4. Random`) ili opciju **Remove source** za brisanje izvora iz baze.
-- **Filteri, pretraga i animacija:** Leva traka omogućava filtriranje po galaksijama i temama, pretragu teksta/autora/domena, uključivanje/isključivanje tipova veza i podešavanje brzine animacije (`Pulsiranje` i klizač).
+- **Pan-First navigacija:** Levi klik i prevlačenje bilo gde po platnu (uključujući i preko čvorova) pomera celu mapu.
+- **Duboki zoom (`0.15×` – `18×`):** Točkić miša (zum ka poziciji kursora) ili plutajuća dugmad `+`, `−` i `◎` (uklapanje cele mreže), uz progresivno pojačavanje detalja i labela.
+- **2s hover klik i *Faded Preview*:** Prelazak mišem otvara lebdeću *glassmorphism* karticu sa pregledom teksta, medija i tagova; zadržavanje kursora `2` sekunde puni kružni indikator oko čvora za levi klik i fokus u bočnom inspektoru.
+- **Desni klik na čvor:** Otvara kontekstni meni za premeštanje čvora između galaksija (**Prebaci u galaksiju:** `1. Srbija`, `2. Zavere`, `3. Tech`, `4. Random`) ili trajno uklanjanje iz baze (**Remove source**).
+- **Pretraga, filteri i animacija:** Real-time pretraga po tekstu, autoru, temi ili domenu, uključivanje/isključivanje tipova veza (`topic`, `same-event`, `similarity`), dugme **Pulsiranje** i klizač brzine animacije (`0%–200%`), kao i `Esc` za reset prikaza.
